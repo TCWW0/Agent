@@ -130,6 +130,44 @@ TEST(Chunker, HardSplitsOversizedLine) {
     EXPECT_EQ(total, 5000u);   // 分片无损：拼回原文
 }
 
+TEST(Chunker, OversizedLineFragmentsKeepOriginalSourceSpans) {
+    const std::string heading = "# Title";
+    const std::string oversized = "0123456789abcdefghijklmnopqrstuvwxyzABCDEF";
+    const std::string tail = "tail";
+    const std::string body = heading + '\n' + oversized + '\n' + tail + '\n';
+    const auto chunks = rag::chunk_document("guide.md", body,
+                                            /*max_lines=*/40, /*max_chars=*/16,
+                                            /*overlap_lines=*/0);
+
+    std::string reconstructed;
+    bool saw_tail = false;
+    for (const auto& chunk : chunks) {
+        SCOPED_TRACE(chunk.text);
+        bool contains_fragment = false;
+        bool contains_tail = false;
+        for (const auto& line : split_lines(chunk.text)) {
+            if (line == tail) {
+                contains_tail = true;
+                saw_tail = true;
+            } else if (!line.empty() && line != heading) {
+                reconstructed += line;
+                contains_fragment = true;
+            }
+        }
+        if (contains_fragment) {
+            EXPECT_EQ(chunk.line_start, 2);
+            if (!contains_tail) {
+                EXPECT_EQ(chunk.line_end, 2);
+            }
+        }
+        if (contains_tail) {
+            EXPECT_EQ(chunk.line_end, 3);
+        }
+    }
+    EXPECT_EQ(reconstructed, oversized);
+    EXPECT_TRUE(saw_tail);
+}
+
 TEST(Chunker, HardSplitNeverCutsUtf8Codepoint) {
     std::string line;
     for (int i = 0; i < 400; ++i) line += "汉";   // 400 × 3 字节 = 1200 字节
