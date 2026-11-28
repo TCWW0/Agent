@@ -1,0 +1,750 @@
+{
+  "cases": [
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "diagnostic": {
+        "gold": [
+          {
+            "line_end": 4,
+            "line_start": 3,
+            "path": "bm25-configuration.md"
+          }
+        ],
+        "local_rerank_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 5.395159546706617,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "dense": null,
+            "line_end": 1,
+            "line_start": 1,
+            "local_rerank": {
+              "final_score": 1.0,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 1.0,
+            "path": "bm25-configuration.md",
+            "rank": 1,
+            "relevant": false,
+            "retrieval_score": 5.395159546706617
+          },
+          {
+            "bm25": {
+              "rank": 2,
+              "raw_score": 4.331473235297092,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.7911031385877645,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.7678923762086273,
+            "path": "bm25-configuration.md",
+            "rank": 2,
+            "relevant": true,
+            "retrieval_score": 4.331473235297092
+          },
+          {
+            "bm25": {
+              "rank": 3,
+              "raw_score": 2.3035882604835614,
+              "weighted_rrf_contribution": 0.015873015873015872
+            },
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.39284774881761175,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.3253863875751241,
+            "path": "comma-menu.md",
+            "rank": 3,
+            "relevant": false,
+            "retrieval_score": 2.3035882604835614
+          },
+          {
+            "bm25": {
+              "rank": 4,
+              "raw_score": 2.2496720142654967,
+              "weighted_rrf_contribution": 0.015625
+            },
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.38225916222655354,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.3136212913628373,
+            "path": "emoji-menu.md",
+            "rank": 4,
+            "relevant": false,
+            "retrieval_score": 2.2496720142654967
+          },
+          {
+            "bm25": {
+              "rank": 5,
+              "raw_score": 0.8124306641533774,
+              "weighted_rrf_contribution": 0.015384615384615385
+            },
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.05,
+              "lexical_coverage": 0.5,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.0,
+            "path": "cpp-toolchain.md",
+            "rank": 5,
+            "relevant": false,
+            "retrieval_score": 0.8124306641533774
+          }
+        ],
+        "retrieval_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 5.395159546706617,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "context": "bm25-configuration.md › 检索 配置",
+            "dense": null,
+            "line_end": 1,
+            "line_start": 1,
+            "normalized_retrieval_score": 1.0,
+            "path": "bm25-configuration.md",
+            "rank": 1,
+            "relevant": false,
+            "retrieval_score": 5.395159546706617,
+            "text": "# 检索 配置\n"
+          },
+          {
+            "bm25": {
+              "rank": 2,
+              "raw_score": 4.331473235297092,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "context": "bm25-configuration.md › 检索 配置",
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.7678923762086273,
+            "path": "bm25-configuration.md",
+            "rank": 2,
+            "relevant": true,
+            "retrieval_score": 4.331473235297092,
+            "text": "\n检索服务从 `config.toml` 读取配置。调整 BM25 参数时，将 `k1` 设为 1.2，将 `b` 设为 0.75。\n修改后重建词法索引，再用同一条查询验证排序。\n"
+          },
+          {
+            "bm25": {
+              "rank": 3,
+              "raw_score": 2.3035882604835614,
+              "weighted_rrf_contribution": 0.015873015873015872
+            },
+            "context": "comma-menu.md › 界面截图",
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.3253863875751241,
+            "path": "comma-menu.md",
+            "rank": 3,
+            "relevant": false,
+            "retrieval_score": 2.3035882604835614,
+            "text": "\n截图中的侧栏原文为「检索，配置」。本页记录菜单文案与图标位置，供界面验收。\n"
+          },
+          {
+            "bm25": {
+              "rank": 4,
+              "raw_score": 2.2496720142654967,
+              "weighted_rrf_contribution": 0.015625
+            },
+            "context": "emoji-menu.md › 菜单原型",
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.3136212913628373,
+            "path": "emoji-menu.md",
+            "rank": 4,
+            "relevant": false,
+            "retrieval_score": 2.2496720142654967,
+            "text": "\n设计稿中的标签为「检索🔍配置」。本页记录菜单图标的尺寸和对齐方式，供界面验收。\n"
+          },
+          {
+            "bm25": {
+              "rank": 5,
+              "raw_score": 0.8124306641533774,
+              "weighted_rrf_contribution": 0.015384615384615385
+            },
+            "context": "cpp-toolchain.md › C++26 工具链",
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.0,
+            "path": "cpp-toolchain.md",
+            "rank": 5,
+            "relevant": false,
+            "retrieval_score": 0.8124306641533774,
+            "text": "\n配置 C++26 工具链时，先安装支持所需标准库特性的编译器，再用 CMake 生成编译数据库。\n以 `compile_commands.json` 中的实际参数核对语言标准。\n"
+          }
+        ],
+        "retrieval_mode": "bm25_only"
+      },
+      "q": "检索，配置",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": null,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "diagnostic": {
+        "gold": [
+          {
+            "line_end": 4,
+            "line_start": 3,
+            "path": "bm25-configuration.md"
+          }
+        ],
+        "local_rerank_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 5.395159546706617,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "dense": null,
+            "line_end": 1,
+            "line_start": 1,
+            "local_rerank": {
+              "final_score": 1.0,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 1.0,
+            "path": "bm25-configuration.md",
+            "rank": 1,
+            "relevant": false,
+            "retrieval_score": 5.395159546706617
+          },
+          {
+            "bm25": {
+              "rank": 2,
+              "raw_score": 4.331473235297092,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.7911031385877645,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.7678923762086273,
+            "path": "bm25-configuration.md",
+            "rank": 2,
+            "relevant": true,
+            "retrieval_score": 4.331473235297092
+          },
+          {
+            "bm25": {
+              "rank": 3,
+              "raw_score": 2.3035882604835614,
+              "weighted_rrf_contribution": 0.015873015873015872
+            },
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.39284774881761175,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.3253863875751241,
+            "path": "comma-menu.md",
+            "rank": 3,
+            "relevant": false,
+            "retrieval_score": 2.3035882604835614
+          },
+          {
+            "bm25": {
+              "rank": 4,
+              "raw_score": 2.2496720142654967,
+              "weighted_rrf_contribution": 0.015625
+            },
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.38225916222655354,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.3136212913628373,
+            "path": "emoji-menu.md",
+            "rank": 4,
+            "relevant": false,
+            "retrieval_score": 2.2496720142654967
+          },
+          {
+            "bm25": {
+              "rank": 5,
+              "raw_score": 0.8124306641533774,
+              "weighted_rrf_contribution": 0.015384615384615385
+            },
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 0.05,
+              "lexical_coverage": 0.5,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.0,
+            "path": "cpp-toolchain.md",
+            "rank": 5,
+            "relevant": false,
+            "retrieval_score": 0.8124306641533774
+          }
+        ],
+        "retrieval_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 5.395159546706617,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "context": "bm25-configuration.md › 检索 配置",
+            "dense": null,
+            "line_end": 1,
+            "line_start": 1,
+            "normalized_retrieval_score": 1.0,
+            "path": "bm25-configuration.md",
+            "rank": 1,
+            "relevant": false,
+            "retrieval_score": 5.395159546706617,
+            "text": "# 检索 配置\n"
+          },
+          {
+            "bm25": {
+              "rank": 2,
+              "raw_score": 4.331473235297092,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "context": "bm25-configuration.md › 检索 配置",
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.7678923762086273,
+            "path": "bm25-configuration.md",
+            "rank": 2,
+            "relevant": true,
+            "retrieval_score": 4.331473235297092,
+            "text": "\n检索服务从 `config.toml` 读取配置。调整 BM25 参数时，将 `k1` 设为 1.2，将 `b` 设为 0.75。\n修改后重建词法索引，再用同一条查询验证排序。\n"
+          },
+          {
+            "bm25": {
+              "rank": 3,
+              "raw_score": 2.3035882604835614,
+              "weighted_rrf_contribution": 0.015873015873015872
+            },
+            "context": "comma-menu.md › 界面截图",
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.3253863875751241,
+            "path": "comma-menu.md",
+            "rank": 3,
+            "relevant": false,
+            "retrieval_score": 2.3035882604835614,
+            "text": "\n截图中的侧栏原文为「检索，配置」。本页记录菜单文案与图标位置，供界面验收。\n"
+          },
+          {
+            "bm25": {
+              "rank": 4,
+              "raw_score": 2.2496720142654967,
+              "weighted_rrf_contribution": 0.015625
+            },
+            "context": "emoji-menu.md › 菜单原型",
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.3136212913628373,
+            "path": "emoji-menu.md",
+            "rank": 4,
+            "relevant": false,
+            "retrieval_score": 2.2496720142654967,
+            "text": "\n设计稿中的标签为「检索🔍配置」。本页记录菜单图标的尺寸和对齐方式，供界面验收。\n"
+          },
+          {
+            "bm25": {
+              "rank": 5,
+              "raw_score": 0.8124306641533774,
+              "weighted_rrf_contribution": 0.015384615384615385
+            },
+            "context": "cpp-toolchain.md › C++26 工具链",
+            "dense": null,
+            "line_end": 4,
+            "line_start": 2,
+            "normalized_retrieval_score": 0.0,
+            "path": "cpp-toolchain.md",
+            "rank": 5,
+            "relevant": false,
+            "retrieval_score": 0.8124306641533774,
+            "text": "\n配置 C++26 工具链时，先安装支持所需标准库特性的编译器，再用 CMake 生成编译数据库。\n以 `compile_commands.json` 中的实际参数核对语言标准。\n"
+          }
+        ],
+        "retrieval_mode": "bm25_only"
+      },
+      "q": "检索🔍配置",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": null,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "词法索引",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "重建索引",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "配置BM25参数",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "配置C++26工具链",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": null,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "検索エンジン",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "サーバー・テスト",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "검색 엔진",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": null,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "diagnostic": {
+        "gold": [
+          {
+            "line_end": 3,
+            "line_start": 3,
+            "path": "ru-queue.md"
+          }
+        ],
+        "local_rerank_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 2.6999978385373087,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "local_rerank": {
+              "final_score": 1.0,
+              "lexical_coverage": 1.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 1.0,
+            "path": "ru-queue.md",
+            "rank": 1,
+            "relevant": true,
+            "retrieval_score": 2.6999978385373087
+          }
+        ],
+        "retrieval_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 2.6999978385373087,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "context": "ru-queue.md › Настройка очереди",
+            "dense": null,
+            "line_end": 3,
+            "line_start": 2,
+            "normalized_retrieval_score": 1.0,
+            "path": "ru-queue.md",
+            "rank": 1,
+            "relevant": true,
+            "retrieval_score": 2.6999978385373087,
+            "text": "\nПараметр приоритет определяет порядок обработки заданий. При равном приоритете очередь сохраняет порядок поступления.\n"
+          }
+        ],
+        "retrieval_mode": "bm25_only"
+      },
+      "q": "приоритет",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "café",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    }
+  ],
+  "dataset": {
+    "bm25_index": {
+      "avg_doc_len": 32.27777777777778,
+      "postings": 314,
+      "vocabulary": 231
+    },
+    "cases": 11,
+    "chunker_identity": "chunker-v1",
+    "chunks": 18,
+    "docs_root": "/tmp/unicode-fixture-verify-bzzdnhbr/docs",
+    "judgments_path": "/root/agent_learning/my_agent/eval/fixtures/unicode_cjk_boundaries/judgments.passages.json",
+    "tokenizer_identity": "technical-tokenizer-v3-unicode-lite-cjk-boundaries"
+  },
+  "run": {
+    "build_ms": 0.780326,
+    "candidate_k": 16,
+    "dense_queries": 0,
+    "dense_ready": false,
+    "embed_model": "",
+    "fusion": {
+      "bm25_weight": 1.0,
+      "dense_weight": 1.0,
+      "method": "rrf",
+      "rrf_k": 60.0
+    },
+    "generated_at_unix_ms": 1795865554484,
+    "hybrid_queries": 0,
+    "label": "tokenizer-m3a-unicode-fixture"
+  },
+  "schema_version": 1,
+  "stages": {
+    "bm25_only": {
+      "candidate_recall": {
+        "hits": 11,
+        "k": 16,
+        "score": 1.0
+      },
+      "cases": 11,
+      "hit_at_1": {
+        "hits": 7,
+        "score": 0.6363636363636364
+      },
+      "hit_at_4": {
+        "hits": 11,
+        "score": 1.0
+      },
+      "mean_ms_per_query": 0.005266636363636363,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 9.0,
+        "score": 0.8181818181818182
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 9.523719014285831,
+        "score": 0.8657926376623483
+      },
+      "recall_at_10": {
+        "hits": 11,
+        "score": 1.0
+      }
+    },
+    "dense_only": {
+      "available": false
+    },
+    "local_rerank": {
+      "candidate_recall": {
+        "hits": 11,
+        "k": 16,
+        "score": 1.0
+      },
+      "cases": 11,
+      "hit_at_1": {
+        "hits": 7,
+        "score": 0.6363636363636364
+      },
+      "hit_at_4": {
+        "hits": 11,
+        "score": 1.0
+      },
+      "mean_ms_per_query": 0.06983518181818182,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 9.0,
+        "score": 0.8181818181818182
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 9.523719014285831,
+        "score": 0.8657926376623483
+      },
+      "recall_at_10": {
+        "hits": 11,
+        "score": 1.0
+      }
+    },
+    "retrieval": {
+      "candidate_recall": {
+        "hits": 11,
+        "k": 16,
+        "score": 1.0
+      },
+      "cases": 11,
+      "hit_at_1": {
+        "hits": 7,
+        "score": 0.6363636363636364
+      },
+      "hit_at_4": {
+        "hits": 11,
+        "score": 1.0
+      },
+      "mean_ms_per_query": 0.005177454545454546,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 9.0,
+        "score": 0.8181818181818182
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 9.523719014285831,
+        "score": 0.8657926376623483
+      },
+      "recall_at_10": {
+        "hits": 11,
+        "score": 1.0
+      }
+    }
+  },
+  "transitions": {
+    "dense_vs_bm25": {},
+    "rerank_vs_retrieval": {
+      "unchanged": 11
+    },
+    "retrieval_vs_bm25": {
+      "unchanged": 11
+    },
+    "retrieval_vs_dense": {}
+  }
+}

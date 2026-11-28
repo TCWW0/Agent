@@ -1,0 +1,50 @@
+{
+  "tool": "search_docs",
+  "purpose": "M3-A controlled checks for Unicode segmentation and lexical retrieval behavior",
+  "cases": [
+    {
+      "q": "检索，配置",
+      "gold": [{"path": "bm25-configuration.md", "line_start": 3, "line_end": 4}]
+    },
+    {
+      "q": "检索🔍配置",
+      "gold": [{"path": "bm25-configuration.md", "line_start": 3, "line_end": 4}]
+    },
+    {
+      "q": "词法索引",
+      "gold": [{"path": "bm25-configuration.md", "line_start": 4, "line_end": 4}]
+    },
+    {
+      "q": "重建索引",
+      "gold": [{"path": "bm25-configuration.md", "line_start": 4, "line_end": 4}]
+    },
+    {
+      "q": "配置BM25参数",
+      "gold": [{"path": "bm25-configuration.md", "line_start": 3, "line_end": 4}]
+    },
+    {
+      "q": "配置C++26工具链",
+      "gold": [{"path": "cpp-toolchain.md", "line_start": 3, "line_end": 4}]
+    },
+    {
+      "q": "検索エンジン",
+      "gold": [{"path": "ja-search.md", "line_start": 3, "line_end": 3}]
+    },
+    {
+      "q": "サーバー・テスト",
+      "gold": [{"path": "ja-search.md", "line_start": 4, "line_end": 4}]
+    },
+    {
+      "q": "검색 엔진",
+      "gold": [{"path": "ko-search.md", "line_start": 3, "line_end": 3}]
+    },
+    {
+      "q": "приоритет",
+      "gold": [{"path": "ru-queue.md", "line_start": 3, "line_end": 3}]
+    },
+    {
+      "q": "café",
+      "gold": [{"path": "latin-sample.md", "line_start": 3, "line_end": 3}]
+    }
+  ]
+}

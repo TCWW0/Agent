@@ -17,7 +17,7 @@ struct TokenCase {
 
 void expect_tokens(const std::vector<TokenCase>& cases) {
     for (const TokenCase& test_case : cases) {
-        SCOPED_TRACE(test_case.input);
+        SCOPED_TRACE(::testing::PrintToString(test_case.input));
         EXPECT_EQ(rag::tokenize(test_case.input), test_case.expected);
     }
 }
@@ -33,15 +33,47 @@ TEST(Tokenizer, LegacyAsciiContractIsFrozen) {
     });
 }
 
-TEST(Tokenizer, LegacyNonAsciiContractIsFrozen) {
-    const std::string truncated{"\xE4\xB8", 2};
+TEST(Tokenizer, UnicodeLiteSeparatesCjkRunsAtPunctuationEmojiAndScriptBoundaries) {
+    std::string forty_bytes;
+    for (int index = 0; index < 20; ++index) {
+        forty_bytes += "я";
+    }
+
     expect_tokens({
         {"检索引擎", {"检索", "索引", "引擎"}},
         {"注册表", {"注册", "册表"}},
+        {"检索检索", {"检索", "索检", "检索"}},
         {"图", {"图"}},
+        {"𠀀汉字", {"𠀀汉", "汉字"}},
         {"配置BM25参数", {"配置", "bm25", "参数"}},
+        {"配置C++26参数", {"配置", "c++26", "c++", "26", "参数"}},
+        {"检索，配置", {"检索", "配置"}},
+        {"检索🔍配置", {"检索", "配置"}},
+        {"検索エンジン", {"検索", "エン", "ンジ", "ジン"}},
+        {"こんニチ한국", {"こん", "ニチ", "한국"}},
+        {"サーバー・テスト", {"サー", "ーバ", "バー", "テス", "スト"}},
+        {"らーめん", {"らー", "ーめ", "めん"}},
+        {"ー检索", {"检索"}},
         {"café", {"caf", "é"}},
-        {truncated, {truncated}},
+        {"caféприγ", {"caf", "é", "при", "γ"}},
+        {forty_bytes, {forty_bytes}},
+        {forty_bytes + "я检索", {"检索"}},
+    });
+}
+
+TEST(Tokenizer, UnicodeLiteRejectsMalformedUtf8WithoutLosingFollowingText) {
+    expect_tokens({
+        {"ok\xC3", {"ok"}},
+        {"ok\xE4\xB8", {"ok"}},
+        {"ok\xF0\x9F\x94", {"ok"}},
+        {"检索\xE4" "BM25参数", {"检索", "bm25", "参数"}},
+        {"检索\xE4" "𠀀汉", {"检索", "𠀀汉"}},
+        {"检索\x80" "配置", {"检索", "配置"}},
+        {"检索\xC0\xAF" "配置", {"检索", "配置"}},
+        {"检索\xE0\x80\x80" "配置", {"检索", "配置"}},
+        {"检索\xF0\x80\x80\xAF" "配置", {"检索", "配置"}},
+        {"检索\xED\xA0\x80" "配置", {"检索", "配置"}},
+        {"检索\xF4\x90\x80\x80" "配置", {"检索", "配置"}},
     });
 }
 
@@ -106,9 +138,9 @@ TEST(Tokenizer, SymbolicTechnicalAtomsPreserveExactAndLegacyRepresentations) {
     });
 }
 
-TEST(Tokenizer, IdentityNamesTheSymbolicAtomContract) {
-    EXPECT_EQ(rag::tokenizer_identity(),
-              "technical-tokenizer-v2-bounded-symbolic-atoms");
+TEST(Tokenizer, IdentityNamesTheUnicodeLiteContract) {
+    constexpr std::string_view expected = "technical-tokenizer-v3-unicode-lite-cjk-boundaries";
+    EXPECT_EQ(rag::tokenizer_identity(), expected);
 }
 
 } // namespace

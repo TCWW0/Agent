@@ -1,5 +1,7 @@
 #include "my_agent/runtime/generic_unicode_estimator.hpp"
 
+#include "../utf8_decode.hpp"
+
 #include <cstddef>
 #include <limits>
 
@@ -14,82 +16,6 @@ void add_saturating(std::uint64_t& total, std::uint64_t value)
         return;
     }
     total += value;
-}
-
-struct DecodedCodePoint {
-    std::uint32_t value{0};
-    std::size_t width{0};
-};
-
-bool is_continuation(unsigned char byte) noexcept
-{
-    return (byte & 0xc0U) == 0x80U;
-}
-
-bool decode(
-    std::string_view text,
-    std::size_t index,
-    DecodedCodePoint& decoded) noexcept
-{
-    const auto first = static_cast<unsigned char>(text[index]);
-    if (first < 0x80U) {
-        decoded = DecodedCodePoint{.value = first, .width = 1};
-        return true;
-    }
-
-    if (first >= 0xc2U && first <= 0xdfU
-        && index + 2 <= text.size()) {
-        const auto second = static_cast<unsigned char>(text[index + 1]);
-        if (is_continuation(second)) {
-            decoded = DecodedCodePoint{
-                .value = static_cast<std::uint32_t>(first & 0x1fU) << 6
-                    | (second & 0x3fU),
-                .width = 2,
-            };
-            return true;
-        }
-    }
-
-    if (first >= 0xe0U && first <= 0xefU
-        && index + 3 <= text.size()) {
-        const auto second = static_cast<unsigned char>(text[index + 1]);
-        const auto third = static_cast<unsigned char>(text[index + 2]);
-        const bool boundary_ok = first != 0xe0U || second >= 0xa0U;
-        const bool surrogate_ok = first != 0xedu || second < 0xa0U;
-        if (boundary_ok && surrogate_ok
-            && is_continuation(second) && is_continuation(third)) {
-            decoded = DecodedCodePoint{
-                .value = static_cast<std::uint32_t>(first & 0x0fU) << 12
-                    | static_cast<std::uint32_t>(second & 0x3fU) << 6
-                    | (third & 0x3fU),
-                .width = 3,
-            };
-            return true;
-        }
-    }
-
-    if (first >= 0xf0U && first <= 0xf4U
-        && index + 4 <= text.size()) {
-        const auto second = static_cast<unsigned char>(text[index + 1]);
-        const auto third = static_cast<unsigned char>(text[index + 2]);
-        const auto fourth = static_cast<unsigned char>(text[index + 3]);
-        const bool boundary_ok = first != 0xf0U || second >= 0x90U;
-        const bool max_ok = first != 0xf4U || second <= 0x8fU;
-        if (boundary_ok && max_ok
-            && is_continuation(second)
-            && is_continuation(third)
-            && is_continuation(fourth)) {
-            decoded = DecodedCodePoint{
-                .value = static_cast<std::uint32_t>(first & 0x07U) << 18
-                    | static_cast<std::uint32_t>(second & 0x3fU) << 12
-                    | static_cast<std::uint32_t>(third & 0x3fU) << 6
-                    | (fourth & 0x3fU),
-                .width = 4,
-            };
-            return true;
-        }
-    }
-    return false;
 }
 
 bool is_ascii_alphanumeric(std::uint32_t code_point) noexcept
@@ -197,8 +123,8 @@ TextEstimate GenericUnicodeV1::estimate(std::string_view text) const
 {
     TextEstimate result;
     for (std::size_t index = 0; index < text.size();) {
-        DecodedCodePoint decoded;
-        if (!decode(text, index, decoded)) {
+        detail::DecodedCodePoint decoded;
+        if (!detail::decode_utf8_at(text, index, decoded)) {
             result.valid_utf8 = false;
             result.tokens = static_cast<std::uint64_t>(text.size());
             return result;
@@ -214,13 +140,13 @@ TextEstimate GenericUnicodeV1::estimate(std::string_view text) const
     }
 
     for (std::size_t index = 0; index < text.size();) {
-        DecodedCodePoint decoded;
-        static_cast<void>(decode(text, index, decoded));
+        detail::DecodedCodePoint decoded;
+        static_cast<void>(detail::decode_utf8_at(text, index, decoded));
         if (is_ascii_alphanumeric(decoded.value)) {
             std::size_t run_end = index + decoded.width;
             while (run_end < text.size()) {
-                DecodedCodePoint next;
-                static_cast<void>(decode(text, run_end, next));
+                detail::DecodedCodePoint next;
+                static_cast<void>(detail::decode_utf8_at(text, run_end, next));
                 if (!is_ascii_alphanumeric(next.value)) {
                     break;
                 }

@@ -1,28 +1,98 @@
 #include "my_agent/rag/tokenizer.hpp"
 
+#include "../utf8_decode.hpp"
+
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <string_view>
-#include <utility>
 #include <vector>
 
 namespace my_agent::rag {
 namespace {
 
 constexpr std::size_t kMinAsciiTokenBytes = 2;
-constexpr std::size_t kMaxAsciiTokenBytes = 40;
+constexpr std::size_t kMaxTokenBytes = 40;
 constexpr std::size_t kMaxTokensPerCandidate = 16;
 
 constexpr std::string_view kTokenizerIdentity =
-    "technical-tokenizer-v2-bounded-symbolic-atoms";
+    "technical-tokenizer-v3-unicode-lite-cjk-boundaries";
 
-std::size_t utf8_seq_len(unsigned char b) {
-    if      ((b & 0x80) == 0x00) return 1;
-    else if ((b & 0xE0) == 0xC0) return 2;
-    else if ((b & 0xF0) == 0xE0) return 3;
-    else if ((b & 0xF8) == 0xF0) return 4;
-    return 1;   // 非法首字节：按 1 字节容错前进
+enum class UnicodeClass {
+    Separator,
+    Han,
+    Hiragana,
+    Katakana,
+    Hangul,
+    Latin,
+    Cyrillic,
+    Greek,
+};
+
+UnicodeClass classify_unicode(std::uint32_t code_point, UnicodeClass active) {
+    const auto in_range = [code_point](std::uint32_t first, std::uint32_t last) {
+        return code_point >= first && code_point <= last;
+    };
+
+    if (code_point == 0x30FC) {
+        return active == UnicodeClass::Hiragana || active == UnicodeClass::Katakana
+            ? active : UnicodeClass::Separator;
+    }
+    if (code_point == 0x3005 || code_point == 0x3007
+        || in_range(0x3400, 0x4DBF) || in_range(0x4E00, 0x9FFF)
+        || in_range(0xF900, 0xFA6D) || in_range(0xFA70, 0xFAD9)
+        || in_range(0x20000, 0x2A6DF)) {
+        return UnicodeClass::Han;
+    }
+    if (in_range(0x3041, 0x3096) || in_range(0x309D, 0x309F)) {
+        return UnicodeClass::Hiragana;
+    }
+    if (in_range(0x30A1, 0x30FA) || in_range(0x30FD, 0x30FF)
+        || in_range(0x31F0, 0x31FF)) {
+        return UnicodeClass::Katakana;
+    }
+    if (in_range(0x1100, 0x11FF) || in_range(0x3131, 0x318E)
+        || in_range(0xAC00, 0xD7A3)) {
+        return UnicodeClass::Hangul;
+    }
+    if (in_range(0x00C0, 0x00D6) || in_range(0x00D8, 0x00F6)
+        || in_range(0x00F8, 0x017F)) {
+        return UnicodeClass::Latin;
+    }
+    if (in_range(0x0400, 0x0481) || in_range(0x048A, 0x052F)) {
+        return UnicodeClass::Cyrillic;
+    }
+    if (in_range(0x0391, 0x03A1) || in_range(0x03A3, 0x03A9)
+        || in_range(0x03B1, 0x03C9)) {
+        return UnicodeClass::Greek;
+    }
+    return UnicodeClass::Separator;
+}
+
+bool is_cjk(UnicodeClass kind) {
+    return kind == UnicodeClass::Han || kind == UnicodeClass::Hiragana
+        || kind == UnicodeClass::Katakana || kind == UnicodeClass::Hangul;
+}
+
+struct UnicodeRun {
+    UnicodeClass kind = UnicodeClass::Separator;
+    std::size_t begin = 0;
+    std::size_t previous = 0;
+    std::size_t end = 0;
+};
+
+void flush_unicode_run(std::string_view text, UnicodeRun& run, std::vector<std::string>& out) {
+    if (run.kind == UnicodeClass::Separator) {
+        return;
+    }
+
+    const std::size_t bytes = run.end - run.begin;
+    const bool emit = is_cjk(run.kind) ? run.previous == run.begin : bytes <= kMaxTokenBytes;
+    if (emit) {
+        out.emplace_back(text.substr(run.begin, bytes));
+    }
+    run = {};
 }
 
 bool is_ascii_upper(char ch) {
@@ -305,7 +375,7 @@ struct CandidateEmitter {
     }
 
     void emit(std::string_view token) {
-        if (full() || token.size() < kMinAsciiTokenBytes || token.size() > kMaxAsciiTokenBytes) {
+        if (full() || token.size() < kMinAsciiTokenBytes || token.size() > kMaxTokenBytes) {
             return;
         }
 
@@ -439,18 +509,7 @@ void emit_symbolic_candidate(
 
 std::vector<std::string> tokenize(std::string_view text) {
     std::vector<std::string> out;
-    std::vector<std::string> run;
-
-    auto flush_run = [&]{
-        if (run.size() == 1) {
-            out.push_back(std::move(run[0]));
-        } else {
-            for (std::size_t index = 0; index + 1 < run.size(); ++index) {
-                out.push_back(run[index] + run[index + 1]);
-            }
-        }
-        run.clear();
-    };
+    UnicodeRun run;
 
     std::size_t offset = 0;
 
@@ -459,7 +518,7 @@ std::vector<std::string> tokenize(std::string_view text) {
         const auto symbolic = scan_symbolic_candidate(text, offset);
 
         if (symbolic) {
-            flush_run();
+            flush_unicode_run(text, run, out);
 
             emit_symbolic_candidate(
                 text.substr(offset, symbolic->end - offset),
@@ -468,30 +527,42 @@ std::vector<std::string> tokenize(std::string_view text) {
 
             offset = symbolic->end;
         } else if (byte < 0x80 && is_ascii_alnum(static_cast<char>(byte))) {
-            flush_run();
-
+            flush_unicode_run(text, run, out);
             const std::size_t end = scan_ascii_candidate_end(text, offset);
 
             CandidateEmitter emitter{out};
-
             emit_ascii_candidate(text.substr(offset, end - offset), emitter);
-
             offset = end;
         } else if (byte < 0x80) {
-            flush_run();
+            flush_unicode_run(text, run, out);
             ++offset;
         } else {
-            std::size_t length = utf8_seq_len(byte);
-
-            if (offset +length > text.size()) {
-                length = text.size() -offset;
+            detail::DecodedCodePoint decoded;
+            if (!detail::decode_utf8_at(text, offset, decoded)) {
+                flush_unicode_run(text, run, out);
+                ++offset;
+                continue;
             }
 
-            run.emplace_back(text.substr(offset, length));
-            offset += length;
+            const std::size_t end = offset + decoded.width;
+            const auto kind = classify_unicode(decoded.value, run.kind);
+
+            if (kind == UnicodeClass::Separator) {
+                flush_unicode_run(text, run, out);
+            } else if (kind != run.kind) {
+                flush_unicode_run(text, run, out);
+                run = UnicodeRun{.kind = kind, .begin = offset, .previous = offset, .end = end};
+            } else {
+                if (is_cjk(kind)) {
+                    out.emplace_back(text.substr(run.previous, end - run.previous));
+                }
+                run.previous = offset;
+                run.end = end;
+            }
+            offset = end;
         }
     }
-    flush_run();
+    flush_unicode_run(text, run, out);
     return out;
 }
 

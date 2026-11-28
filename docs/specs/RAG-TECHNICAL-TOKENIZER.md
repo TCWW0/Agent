@@ -2,7 +2,8 @@
 
 状态：M0 证据已冻结；M1 legacy module 提取与等价验收完成；M2-A identifier-parts Green、
 资源审计、identifier 专项集及 live Nomic Dense/Hybrid 控制均已完成并通过。M2-B1 resource
-guard 与 M2-B2 symbolic technical atoms 的 Green、专项集及质量门禁均已完成。
+guard 与 M2-B2 symbolic technical atoms 的 Green、专项集及质量门禁均已完成。M3-A
+作为实验归档，分块以通过门禁的 M2 `84541eb` 为基线。
 
 ## 1. 为什么先建立 module
 
@@ -370,6 +371,166 @@ identity field、BM25F 或不计入正文长度的 synonym/overlap token，而�
 数字 token，`ERR_CONNECTION_RESET`、`std::errc::...` 可由 identifier/namespace parts
 检索。重新增加它们的 structured whole 会回到 M2-A 已否决的表示。因此 M2 不再新增 path
 whole 或 error-code 专用 grammar；后续主线转入 M3 UTF-8 decode、script boundary 与 CJK run。
+
+### 6.5 M3-A Unicode-lite 分段
+
+固定 Agentty 语料的 160 篇 Markdown 均可严格解码为 UTF-8。按 Unicode 字符名粗分，Han
+出现 28 次，平假名和韩文各 2 次，集中在 [i18n 文档](../../eval/agentty_docs_4205c612/docs/design/i18n.md)。
+片假名的行为由定向用例验证。非 ASCII Latin 字母出现 14 次，Cyrillic 42 次，Greek 19 次。
+希腊字母在技术说明里也有独立含义，例如 [水印文档中的 γ](../../eval/agentty_docs_4205c612/docs/CLAUDE_WATERMARK.md#L88)。
+小型手写用例固定放在 [`eval/fixtures/`](../../eval/fixtures/README.md)，用来验证分词和
+检索行为是否存在。检索质量与门禁以 [Agentty 固定语料及 judgments](../../eval/agentty_docs_4205c612/README.md)
+为准。非法序列由契约测试构造。
+
+#### 分段与输出
+
+- Han、平假名、片假名和韩文各自成段。同类段有一个码点时输出该码点，有多个时按源顺序
+  输出每对相邻码点，保留重复，包括段尾的 bigram。
+- 假名长音符 `ー`（U+30FC）跟随当前平假名或片假名段。其他位置按分隔符处理。
+  中点 `・`（U+30FB）是分隔符。[Unicode Script Property](https://unicode.org/reports/tr24/#Script_Extensions)
+- 连续的非 ASCII Latin、Cyrillic 或 Greek 字母各自成段，整段按原始字节输出，最长
+  40 bytes（含）。超过上限时丢弃当前段，从下一段继续。ASCII 与非 ASCII 之间始终切段，
+  因此 `café` 仍输出 `caf, é`。ASCII candidate 和 symbolic atoms 沿用 M2 规则。
+- 其余码点视为分隔符，包括标点、emoji、组合标记以及范围表外的字符。
+- 按 RFC 3629 校验 UTF-8。截断、非法首字节或 continuation byte、非最短编码、surrogates
+  和超过 U+10FFFF 的编码均结束当前段。失败位置前进一字节并继续解码，输出中只保留有效
+  UTF-8。由此改变了 V1 遇到截断尾部时保留原始字节的行为。 [RFC 3629 §4](https://www.rfc-editor.org/rfc/rfc3629.html#section-4)
+
+本切片选用以下码点范围，端点均包含。
+
+| 类别 | 码点范围（十六进制） |
+|---|---|
+| Han | `3005`, `3007`, `3400–4DBF`, `4E00–9FFF`, `F900–FA6D`, `FA70–FAD9`, `20000–2A6DF` |
+| 平假名 | `3041–3096`, `309D–309F` |
+| 片假名 | `30A1–30FA`, `30FD–30FF`, `31F0–31FF` |
+| 韩文 | `1100–11FF`, `3131–318E`, `AC00–D7A3` |
+| 非 ASCII Latin | `00C0–00D6`, `00D8–00F6`, `00F8–017F` |
+| Cyrillic | `0400–0481`, `048A–052F` |
+| Greek | `0391–03A1`, `03A3–03A9`, `03B1–03C9` |
+
+| 输入 | 输出 |
+|---|---|
+| `检索，配置` 或 `检索🔍配置` | `检索, 配置` |
+| `検索エンジン` | `検索, エン, ンジ, ジン` |
+| `サーバー・テスト` | `サー, ーバ, バー, テス, スト` |
+| `配置BM25参数` | `配置, bm25, 参数` |
+| `caféприγ` | `caf, é, при, γ` |
+| `检索` + 非法字节 + `配置` | `检索, 配置` |
+
+`tokenize()` 继续作为契约测试与生产调用的入口。Green 的 tokenizer identity 为
+`technical-tokenizer-v3-unicode-lite-cjk-boundaries`。
+
+#### Red 验证
+
+重新构建后，`Tokenizer.*:Bm25.*` 通过 15/18。失败项覆盖 CJK 分段、非法 UTF-8 恢复和
+V3 identity。清理 RRF 测试前，完整 `rag_test` 通过 84/90，另有三项已有的默认权重断言失败。
+
+- `Hybrid.FusesBm25AndDenseIntoRRFOrder`
+- `Hybrid.ZeroCosineChunksStayOutOfDenseRank`
+- `HybridCandidates.PreservesPerRouteScoresAndOneBasedRanks`
+
+RRF 测试改用显式权重并合并重复断言后，完整 `rag_test` 通过 84/87，剩余三项均为 M3-A Red。
+
+#### Green 与能力验证
+
+重新构建后，`Tokenizer.*:Bm25.*` 通过 18/18，完整 `rag_test` 通过 87/87，
+`tool_replay_test` 通过 7/7。后者覆盖共享 UTF-8 decoder 的 estimator 调用路径。
+
+[Unicode fixture](../../eval/fixtures/unicode_cjk_boundaries/README.md)用 9 篇手写 Markdown
+和 11 条查询验证分段对候选的影响。两条带全角逗号或 emoji 的查询，相关正文均从第 3
+升至第 2。含相同界面文字的干扰片段分别由第 1 降至第 3 和第 4。Cyrillic 查询
+`приоритет` 的相关结果保持第 1，含 `сверхприоритетный` 的界面标签退出候选。
+
+#### Agentty 固定语料质量门禁
+
+用同一版 quality ladder 分别链接 `84541eb` 的 tokenizer 和当前 V3 实现。两版使用相同
+语料、judgments、chunker、候选 K=16、等权 RRF（k=60）及相同 rerank。Nomic 对照使用
+`nomic-embed-text:latest` 和同一份文档向量缓存。固定语料的三个离线 M2 对照复现了归档
+的逐条排名。现场 M2 main 对照有一条代理查询的 Dense 和 Hybrid 名次从归档的第 1 变为
+第 2，故 live 结论采用本轮同环境的 M2/M3 两组结果。
+
+| 评测 | M2 → M3 |
+|---|---|
+| 30 条主集 BM25 | 5 条前进、2 条回退，Hit@1 `13/30 → 13/30`，MRR@10 `0.5075 → 0.5059` |
+| 9 条标识符专项 BM25 | `cancel token ptr` 第 `3 → 7`，其余 8 条名次相同 |
+| 8 条符号专项 BM25 | `--auth-header X-API-Key` 第 `1 → 2`，其余 7 条名次相同 |
+| 现场 Nomic Dense-only | 主集 30/30 和符号专项 8/8 名次相同 |
+| 现场 Nomic Hybrid | 主集 MRR@10 `0.4799 → 0.4823`，3 条前进、1 条掉出前 16，候选召回 `24/30 → 23/30`。符号专项 8/8 名次相同 |
+
+固定语料的 chunk 数保持 10,905，词表 `11,506 → 11,177`（−2.86%），平均文档长度
+`87.4635 → 77.3229`（−11.59%），postings `415,266 → 393,693`（−5.19%）。
+索引词项总次数 `953,789 → 843,206`。面包屑分隔符 `›` 和破折号 `—` 分别减少
+65,777 和 26,361 次，占净减少量约 83%。主集本轮热缓存建库 `1.955 → 1.965 s`，
+平均 BM25 查询 `1.652 → 1.683 ms`。这两个耗时来自单次对照。
+
+对三个固定评测集中变动的 9 条 BM25 查询，逐条核对了查询 token、相关片段及两版前 16
+候选中的共同项。查询 token、比较对象的 TF 和 DF 一致，换位来自 `doc_len / avgdl` 的
+变化。以下列出每条的相关片段名次及发生换位的候选。
+
+| 查询 | 相关片段名次 | 与相关片段换位的候选 |
+|---|---|---|
+| `go back to an earlier point in a conversation` | `12 → 11` | `website/configuration.md:89` |
+| `list of environment variables for retrieval` | `8 → 12` | `website/configuration.md:70,80,94` 和 `website/environment.md:12` |
+| `why landlock can't stop shell commands from writing files` | `7 → 6` | `website/sandboxing.md:203` |
+| `long running background commands like dev servers` | `1 → 2` | `agent_panel/09_permissions.md:52` |
+| `the model writes files with shell commands instead of the edit tool` | `8 → 7` | `website/acp.md:133` |
+| `use a local model through ollama` | `6 → 5` | `website/content/guides/run-ai-coding-agent-locally-with-ollama.md:49` |
+| `connect agentty to zed as an agent` | `2 → 1` | `website/content/blog/agentty-0-2-12-acp-and-retrieval.md:17` |
+| `cancel token ptr` | `3 → 7` | `agent_panel/08_composer.md:448,451,455` 和 `design/streaming.md:84` |
+| `--auth-header X-API-Key` | `1 → 2` | 同文件的 `auth.md:45`，BM25 分由 36.8545 升至 36.9199 |
+
+Hybrid 候选丢失发生在环境变量查询。M2 的相关块 `website/configuration.md:40–45`
+以 BM25 第 45、Dense 第 10 融合到第 16。M3 中该块的 BM25 路排名降为第 53，Dense
+最佳相关名次仍为第 10。即使按 Dense 第 10 计算，该块的融合分上限也只有
+`1/113 + 1/70 ≈ 0.02314`，低于 M3 第 16 名的 `0.02372`。同一查询的 local rerank
+从第 15 变为无相关候选。主集 local rerank 另有 4 条前进和 1 条从第 1 退至第 2。
+
+**门禁暂未通过。** Agentty 标识符与符号专项的回退以及主集 Hybrid 候选丢失仍需处理。
+长度对照见下节。
+
+报告位于 `results/rag_quality/`，文件前缀为 `tokenizer-m3a-`。其中 `unicode-fixture`
+及其 `m2-control` 保存能力验证的候选证据，`nomic-env-m2-control` 与 `nomic-env-m3`
+保存环境变量查询的两路候选诊断。
+
+#### 长度归一化对照
+
+本地 Agentty 的 BM25 用同一个 tokenizer 建库和查询，将输出 token 数作为 `doc_len`，
+并在索引整理时计算 `avgdl`。建库输入是标题上下文和正文各一份。
+[Agentty 建库与长度统计](../../../agentty/rag-cpp/src/lexical/bm25.cpp)
+
+在临时评测副本中比较了三组。A 使用 M2 词项和 M2 长度，B 使用原生 M3，C 使用 M3
+词项和 M2 的逐 chunk `doc_len` 及 `avgdl`。应用旧长度前逐个校验 chunk 的路径、
+行号、正文和上下文。C 保持 M3 的倒排表、词表 11,177 和 postings 393,693，
+平均长度为 M2 的 87.4635。三组共用 judgments、候选 K=16、等权 RRF（k=60）及 rerank。
+现场对照使用同一版 Nomic 模型和同一份文档向量缓存。
+
+| 查询或指标 | A，M2 | B，M3 | C，M3 词项和 M2 长度 |
+|---|---:|---:|---:|
+| `cancel token ptr` BM25 名次 | 3 | 7 | 3 |
+| `--auth-header X-API-Key` BM25 名次 | 1 | 2 | 1 |
+| 环境变量查询 BM25 名次 | 8 | 12 | 8 |
+| 环境变量查询 Nomic Hybrid 名次 | 16 | 候选外 | 16 |
+| Nomic Hybrid 主集前 16 召回 | 24/30 | 23/30 | 24/30 |
+
+C 的 47 条离线用例和 38 条现场 Nomic 用例均逐条复现了 A 的首个相关片段名次，覆盖
+报告中的全部可用阶段。恢复长度足以解释本轮固定语料上的换位，包括回退和前进。
+手写 Unicode fixture 中，C 保留了 B 的预期候选表现。带全角逗号或 emoji 的两条查询，
+相关正文仍由第 3 升到第 2，两条菜单干扰项退出首位。
+
+逐 chunk 统计显示，正文 token 数从 385,511 降到 363,821，标题面包屑按一份计从
+189,426 降到 159,795。应用当前三倍计数后，上下文贡献了 88,893 个净减少 token，
+约占全库净减少量的 80.4%。这个分布支持下一轮单独比较标题上下文的长度计入方式。
+
+诊断报告位于 `results/rag_quality/`，文件名为
+`tokenizer-m3a-length-control-<suite>-m3-m2-lengths.json`。C 用于定位分数变化来源。
+原生 M3 的门禁状态以本节之前的质量评测为准。
+
+#### 结项对照
+
+最后一轮将标题面包屑在 `doc_len` 中计一次，正文计一次，保留现有倒排词频和固定评测设置。
+主集 BM25 的前 16 召回相对 M2 从 23/30 变为 19/30。现场 Hybrid 前 16 召回为 24/30，
+其中调试日志查询恢复，环境变量查询仍掉出候选。标识符和符号专项仍有回退。
+M3-A 以实验归档收尾，分块采用 M2 `84541eb`。 [M3-A 阶段总结](../RAG-TOKENIZER-M3A-STAGE-SUMMARY.md)
 
 ## 7. 测试矩阵
 

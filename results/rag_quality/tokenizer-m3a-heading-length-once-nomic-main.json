@@ -1,0 +1,1375 @@
+{
+  "cases": [
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "improved",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "agentty behind a corporate proxy that intercepts tls",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 2,
+        "local_rerank": 1,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "run a script before a tool call to block writes outside the repo",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 1,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "make the agent ask before every edit instead of acting on its own",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 0,
+        "local_rerank": 0,
+        "retrieval": 0
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "use agentty on a remote machine that has no internet",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 1,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "lost",
+        "rerank_vs_retrieval": "improved",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "recovered"
+      },
+      "q": "turn on debug logs for one subsystem",
+      "ranks": {
+        "bm25_only": 3,
+        "dense_only": 0,
+        "local_rerank": 13,
+        "retrieval": 15
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "what key submits the prompt and how do I insert a newline",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 1,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "improved",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "why does a plugin need my approval and what gets recorded",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 4,
+        "local_rerank": 1,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "recovered",
+        "retrieval_vs_dense": "degraded"
+      },
+      "q": "define my own subagent type with a different model",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 8,
+        "local_rerank": 9,
+        "retrieval": 9
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "degraded",
+        "retrieval_vs_bm25": "recovered",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "go back to an earlier point in a conversation",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 12,
+        "local_rerank": 7,
+        "retrieval": 6
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "which files does agentty keep under ~/.agentty",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 0,
+        "local_rerank": 0,
+        "retrieval": 0
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "h2 socket hangup error",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 1,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "lost"
+      },
+      "diagnostic": {
+        "gold": [
+          {
+            "line_end": 117,
+            "line_start": 107,
+            "path": "website/environment.md"
+          },
+          {
+            "line_end": 84,
+            "line_start": 70,
+            "path": "website/retrieval.md"
+          },
+          {
+            "line_end": 47,
+            "line_start": 36,
+            "path": "website/configuration.md"
+          }
+        ],
+        "local_rerank_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 24.109122136323656,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "dense": {
+              "rank": 1,
+              "raw_score": 0.7386024261676665,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "line_end": 15,
+            "line_start": 12,
+            "local_rerank": {
+              "final_score": 0.9666666666666667,
+              "lexical_coverage": 0.6666666666666666,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 1.0,
+            "path": "website/configuration.md",
+            "rank": 1,
+            "relevant": false,
+            "retrieval_score": 0.03278688524590164
+          },
+          {
+            "bm25": {
+              "rank": 7,
+              "raw_score": 18.87551984953982,
+              "weighted_rrf_contribution": 0.014925373134328358
+            },
+            "dense": {
+              "rank": 3,
+              "raw_score": 0.7280907270679152,
+              "weighted_rrf_contribution": 0.015873015873015872
+            },
+            "line_end": 287,
+            "line_start": 281,
+            "local_rerank": {
+              "final_score": 0.7173414288705755,
+              "lexical_coverage": 0.3333333333333333,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.7600089950413802,
+            "path": "website/environment.md",
+            "rank": 2,
+            "relevant": false,
+            "retrieval_score": 0.030798389007344232
+          },
+          {
+            "bm25": {
+              "rank": 2,
+              "raw_score": 20.09561159808918,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "dense": {
+              "rank": 12,
+              "raw_score": 0.7092123331404925,
+              "weighted_rrf_contribution": 0.013888888888888888
+            },
+            "line_end": 11,
+            "line_start": 11,
+            "local_rerank": {
+              "final_score": 0.6325664434976667,
+              "lexical_coverage": 0.3333333333333333,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.6658145668492592,
+            "path": "website/configuration.md",
+            "rank": 3,
+            "relevant": false,
+            "retrieval_score": 0.030017921146953404
+          },
+          {
+            "bm25": {
+              "rank": 16,
+              "raw_score": 16.245648427362575,
+              "weighted_rrf_contribution": 0.013157894736842105
+            },
+            "dense": {
+              "rank": 2,
+              "raw_score": 0.7380990204451191,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "line_end": 7,
+            "line_start": 1,
+            "local_rerank": {
+              "final_score": 0.5698319948943006,
+              "lexical_coverage": 0.5,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.5775911054381117,
+            "path": "website/environment.md",
+            "rank": 4,
+            "relevant": false,
+            "retrieval_score": 0.02928692699490662
+          },
+          {
+            "bm25": {
+              "rank": 6,
+              "raw_score": 19.07784206260594,
+              "weighted_rrf_contribution": 0.015151515151515152
+            },
+            "dense": {
+              "rank": 9,
+              "raw_score": 0.7142732765939273,
+              "weighted_rrf_contribution": 0.014492753623188406
+            },
+            "line_end": 80,
+            "line_start": 80,
+            "local_rerank": {
+              "final_score": 0.5586467183349876,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.6207185759277639,
+            "path": "website/configuration.md",
+            "rank": 5,
+            "relevant": false,
+            "retrieval_score": 0.02964426877470356
+          },
+          {
+            "bm25": {
+              "rank": 14,
+              "raw_score": 16.40082484635318,
+              "weighted_rrf_contribution": 0.013513513513513514
+            },
+            "dense": {
+              "rank": 6,
+              "raw_score": 0.7206389607348175,
+              "weighted_rrf_contribution": 0.015151515151515152
+            },
+            "line_end": 97,
+            "line_start": 97,
+            "local_rerank": {
+              "final_score": 0.4689476136645949,
+              "lexical_coverage": 0.16666666666666666,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.5025343855532536,
+            "path": "website/environment.md",
+            "rank": 6,
+            "relevant": false,
+            "retrieval_score": 0.028665028665028666
+          },
+          {
+            "bm25": {
+              "rank": 13,
+              "raw_score": 16.585400653396004,
+              "weighted_rrf_contribution": 0.0136986301369863
+            },
+            "dense": {
+              "rank": 8,
+              "raw_score": 0.7153184973949753,
+              "weighted_rrf_contribution": 0.014705882352941176
+            },
+            "line_end": 102,
+            "line_start": 101,
+            "local_rerank": {
+              "final_score": 0.4239834910046089,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.47109276778289877,
+            "path": "website/configuration.md",
+            "rank": 7,
+            "relevant": false,
+            "retrieval_score": 0.028404512489927477
+          },
+          {
+            "bm25": {
+              "rank": 4,
+              "raw_score": 19.83356708182858,
+              "weighted_rrf_contribution": 0.015625
+            },
+            "dense": {
+              "rank": 20,
+              "raw_score": 0.6965081781217027,
+              "weighted_rrf_contribution": 0.0125
+            },
+            "line_end": 236,
+            "line_start": 234,
+            "local_rerank": {
+              "final_score": 0.41028930817610065,
+              "lexical_coverage": 0.16666666666666666,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.43735849056603776,
+            "path": "website/environment.md",
+            "rank": 8,
+            "relevant": false,
+            "retrieval_score": 0.028125
+          },
+          {
+            "bm25": {
+              "rank": 12,
+              "raw_score": 17.007876076073366,
+              "weighted_rrf_contribution": 0.013888888888888888
+            },
+            "dense": {
+              "rank": 15,
+              "raw_score": 0.7049371621157074,
+              "weighted_rrf_contribution": 0.013333333333333334
+            },
+            "line_end": 287,
+            "line_start": 284,
+            "local_rerank": {
+              "final_score": 0.29556226415094355,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.3284025157232706,
+            "path": "website/environment.md",
+            "rank": 9,
+            "relevant": false,
+            "retrieval_score": 0.027222222222222224
+          },
+          {
+            "bm25": {
+              "rank": 19,
+              "raw_score": 15.109697771978947,
+              "weighted_rrf_contribution": 0.012658227848101266
+            },
+            "dense": {
+              "rank": 11,
+              "raw_score": 0.7105084719684169,
+              "weighted_rrf_contribution": 0.014084507042253521
+            },
+            "line_end": 223,
+            "line_start": 222,
+            "local_rerank": {
+              "final_score": 0.24348000220462604,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.2705333357829178,
+            "path": "website/environment.md",
+            "rank": 10,
+            "relevant": false,
+            "retrieval_score": 0.026742734890354787
+          },
+          {
+            "bm25": {
+              "rank": 17,
+              "raw_score": 16.09589389495548,
+              "weighted_rrf_contribution": 0.012987012987012988
+            },
+            "dense": {
+              "rank": 19,
+              "raw_score": 0.6986699628521267,
+              "weighted_rrf_contribution": 0.012658227848101266
+            },
+            "line_end": 82,
+            "line_start": 81,
+            "local_rerank": {
+              "final_score": 0.14093606815125828,
+              "lexical_coverage": 0.16666666666666666,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.13807711276065734,
+            "path": "website/configuration.md",
+            "rank": 11,
+            "relevant": false,
+            "retrieval_score": 0.025645240835114255
+          },
+          {
+            "bm25": {
+              "rank": 36,
+              "raw_score": 13.440564406903952,
+              "weighted_rrf_contribution": 0.010416666666666666
+            },
+            "dense": {
+              "rank": 7,
+              "raw_score": 0.7185986467970028,
+              "weighted_rrf_contribution": 0.014925373134328358
+            },
+            "line_end": 199,
+            "line_start": 196,
+            "local_rerank": {
+              "final_score": 0.0913354851287827,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.10148387236531412,
+            "path": "website/environment.md",
+            "rank": 12,
+            "relevant": false,
+            "retrieval_score": 0.025342039800995024
+          },
+          {
+            "bm25": {
+              "rank": 21,
+              "raw_score": 14.924357761412914,
+              "weighted_rrf_contribution": 0.012345679012345678
+            },
+            "dense": {
+              "rank": 18,
+              "raw_score": 0.7039734895019095,
+              "weighted_rrf_contribution": 0.01282051282051282
+            },
+            "line_end": 195,
+            "line_start": 192,
+            "local_rerank": {
+              "final_score": 0.07223475121878593,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.08026083468753993,
+            "path": "website/environment.md",
+            "rank": 13,
+            "relevant": false,
+            "retrieval_score": 0.0251661918328585
+          },
+          {
+            "bm25": {
+              "rank": 9,
+              "raw_score": 18.591932244818224,
+              "weighted_rrf_contribution": 0.014492753623188406
+            },
+            "dense": {
+              "rank": 34,
+              "raw_score": 0.6866670128651655,
+              "weighted_rrf_contribution": 0.010638297872340425
+            },
+            "line_end": 94,
+            "line_start": 94,
+            "local_rerank": {
+              "final_score": 0.068417782277067,
+              "lexical_coverage": 0.0,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.07601975808563001,
+            "path": "website/configuration.md",
+            "rank": 14,
+            "relevant": false,
+            "retrieval_score": 0.02513105149552883
+          },
+          {
+            "bm25": {
+              "rank": 30,
+              "raw_score": 13.992828995271784,
+              "weighted_rrf_contribution": 0.011111111111111112
+            },
+            "dense": {
+              "rank": 13,
+              "raw_score": 0.7081372426237744,
+              "weighted_rrf_contribution": 0.0136986301369863
+            },
+            "line_end": 101,
+            "line_start": 98,
+            "local_rerank": {
+              "final_score": 0.050183496696290866,
+              "lexical_coverage": 0.16666666666666666,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.037240922255138004,
+            "path": "website/environment.md",
+            "rank": 15,
+            "relevant": false,
+            "retrieval_score": 0.024809741248097414
+          },
+          {
+            "bm25": {
+              "rank": 11,
+              "raw_score": 17.034864322678217,
+              "weighted_rrf_contribution": 0.014084507042253521
+            },
+            "dense": {
+              "rank": 36,
+              "raw_score": 0.68649911285949,
+              "weighted_rrf_contribution": 0.010416666666666666
+            },
+            "line_end": 15,
+            "line_start": 12,
+            "local_rerank": {
+              "final_score": 0.05,
+              "lexical_coverage": 0.5,
+              "model_score": null
+            },
+            "normalized_retrieval_score": 0.0,
+            "path": "website/environment.md",
+            "rank": 16,
+            "relevant": false,
+            "retrieval_score": 0.024501173708920188
+          }
+        ],
+        "retrieval_candidates": [
+          {
+            "bm25": {
+              "rank": 1,
+              "raw_score": 24.109122136323656,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "context": "website/configuration.md › Environment variables",
+            "dense": {
+              "rank": 1,
+              "raw_score": 0.7386024261676665,
+              "weighted_rrf_contribution": 0.01639344262295082
+            },
+            "line_end": 15,
+            "line_start": 12,
+            "normalized_retrieval_score": 1.0,
+            "path": "website/configuration.md",
+            "rank": 1,
+            "relevant": false,
+            "retrieval_score": 0.03278688524590164,
+            "text": "\nThe most commonly used ones are below. For the **complete** list — every\nvariable agentty reads, grouped by subsystem — see\n**[Environment variables](/docs/environment)**.\n"
+          },
+          {
+            "bm25": {
+              "rank": 7,
+              "raw_score": 18.87551984953982,
+              "weighted_rrf_contribution": 0.014925373134328358
+            },
+            "context": "website/environment.md › Variables agentty *reads* from your environment",
+            "dense": {
+              "rank": 3,
+              "raw_score": 0.7280907270679152,
+              "weighted_rrf_contribution": 0.015873015873015872
+            },
+            "line_end": 287,
+            "line_start": 281,
+            "normalized_retrieval_score": 0.7600089950413802,
+            "path": "website/environment.md",
+            "rank": 2,
+            "relevant": false,
+            "retrieval_score": 0.030798389007344232,
+            "text": "\nStandard variables consulted for platform behaviour, listed for completeness:\n`HOME` / `USERPROFILE` / `HOMEDRIVE` + `HOMEPATH` · `XDG_CONFIG_HOME` ·\n`APPDATA` · `PATH` · `USER` / `USERNAME` · `SUDO_USER` · `HOSTNAME` ·\n`COLUMNS` / `LINES` · `DISPLAY` / `WAYLAND_DISPLAY` / `XDG_SESSION_TYPE` ·\n`SSH_CONNECTION` / `SSH_CLIENT` / `SSH_TTY` / `SSH_AUTH_SOCK` ·\n`MOSH_CONNECTION` / `MOSH_KEY` / `MOSH_SERVER_PID` · `INSIDE_EMACS`.\n"
+          },
+          {
+            "bm25": {
+              "rank": 2,
+              "raw_score": 20.09561159808918,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "context": "website/configuration.md › Environment variables",
+            "dense": {
+              "rank": 12,
+              "raw_score": 0.7092123331404925,
+              "weighted_rrf_contribution": 0.013888888888888888
+            },
+            "line_end": 11,
+            "line_start": 11,
+            "normalized_retrieval_score": 0.6658145668492592,
+            "path": "website/configuration.md",
+            "rank": 3,
+            "relevant": false,
+            "retrieval_score": 0.030017921146953404,
+            "text": "## Environment variables\n"
+          },
+          {
+            "bm25": {
+              "rank": 6,
+              "raw_score": 19.07784206260594,
+              "weighted_rrf_contribution": 0.015151515151515152
+            },
+            "context": "website/configuration.md › Environment variables › Web search",
+            "dense": {
+              "rank": 9,
+              "raw_score": 0.7142732765939273,
+              "weighted_rrf_contribution": 0.014492753623188406
+            },
+            "line_end": 80,
+            "line_start": 80,
+            "normalized_retrieval_score": 0.6207185759277639,
+            "path": "website/configuration.md",
+            "rank": 4,
+            "relevant": false,
+            "retrieval_score": 0.02964426877470356,
+            "text": "### Web search\n"
+          },
+          {
+            "bm25": {
+              "rank": 16,
+              "raw_score": 16.245648427362575,
+              "weighted_rrf_contribution": 0.013157894736842105
+            },
+            "context": "website/environment.md",
+            "dense": {
+              "rank": 2,
+              "raw_score": 0.7380990204451191,
+              "weighted_rrf_contribution": 0.016129032258064516
+            },
+            "line_end": 7,
+            "line_start": 1,
+            "normalized_retrieval_score": 0.5775911054381117,
+            "path": "website/environment.md",
+            "rank": 5,
+            "relevant": false,
+            "retrieval_score": 0.02928692699490662,
+            "text": "---\ntitle: Environment variables\ndescription: Every environment variable agentty reads — what it does, what it defaults to, and when you'd actually reach for it.\nnav_section: Advanced\nnav_order: 56\nslug: environment\n---\n"
+          },
+          {
+            "bm25": {
+              "rank": 14,
+              "raw_score": 16.40082484635318,
+              "weighted_rrf_contribution": 0.013513513513513514
+            },
+            "context": "website/environment.md › Retrieval (RAG)",
+            "dense": {
+              "rank": 6,
+              "raw_score": 0.7206389607348175,
+              "weighted_rrf_contribution": 0.015151515151515152
+            },
+            "line_end": 97,
+            "line_start": 97,
+            "normalized_retrieval_score": 0.5025343855532536,
+            "path": "website/environment.md",
+            "rank": 6,
+            "relevant": false,
+            "retrieval_score": 0.028665028665028666,
+            "text": "## Retrieval (RAG)\n"
+          },
+          {
+            "bm25": {
+              "rank": 13,
+              "raw_score": 16.585400653396004,
+              "weighted_rrf_contribution": 0.0136986301369863
+            },
+            "context": "website/configuration.md › Environment variables › Web search › Choosing the services",
+            "dense": {
+              "rank": 8,
+              "raw_score": 0.7153184973949753,
+              "weighted_rrf_contribution": 0.014705882352941176
+            },
+            "line_end": 102,
+            "line_start": 101,
+            "normalized_retrieval_score": 0.47109276778289877,
+            "path": "website/configuration.md",
+            "rank": 7,
+            "relevant": false,
+            "retrieval_score": 0.028404512489927477,
+            "text": "\nKagi, Mojeek and Linkup are not offered yet: their request and response formats could not be verified against documentation or a real reply.\n"
+          },
+          {
+            "bm25": {
+              "rank": 4,
+              "raw_score": 19.83356708182858,
+              "weighted_rrf_contribution": 0.015625
+            },
+            "context": "website/environment.md › Security & storage › Retrieval indexes are per-project › Superseded indexes are reclaimed",
+            "dense": {
+              "rank": 20,
+              "raw_score": 0.6965081781217027,
+              "weighted_rrf_contribution": 0.0125
+            },
+            "line_end": 236,
+            "line_start": 234,
+            "normalized_retrieval_score": 0.43735849056603776,
+            "path": "website/environment.md",
+            "rank": 8,
+            "relevant": false,
+            "retrieval_score": 0.028125,
+            "text": "\nSymlinking the subdirectories works too, and predates these variables:\n`ln -s /mnt/data/agentty-logs ~/.agentty/logs`.\n"
+          },
+          {
+            "bm25": {
+              "rank": 12,
+              "raw_score": 17.007876076073366,
+              "weighted_rrf_contribution": 0.013888888888888888
+            },
+            "context": "website/environment.md › Variables agentty *reads* from your environment",
+            "dense": {
+              "rank": 15,
+              "raw_score": 0.7049371621157074,
+              "weighted_rrf_contribution": 0.013333333333333334
+            },
+            "line_end": 287,
+            "line_start": 284,
+            "normalized_retrieval_score": 0.3284025157232706,
+            "path": "website/environment.md",
+            "rank": 9,
+            "relevant": false,
+            "retrieval_score": 0.027222222222222224,
+            "text": "`APPDATA` · `PATH` · `USER` / `USERNAME` · `SUDO_USER` · `HOSTNAME` ·\n`COLUMNS` / `LINES` · `DISPLAY` / `WAYLAND_DISPLAY` / `XDG_SESSION_TYPE` ·\n`SSH_CONNECTION` / `SSH_CLIENT` / `SSH_TTY` / `SSH_AUTH_SOCK` ·\n`MOSH_CONNECTION` / `MOSH_KEY` / `MOSH_SERVER_PID` · `INSIDE_EMACS`.\n"
+          },
+          {
+            "bm25": {
+              "rank": 19,
+              "raw_score": 15.109697771978947,
+              "weighted_rrf_contribution": 0.012658227848101266
+            },
+            "context": "website/environment.md › Security & storage › Retrieval indexes are per-project › Superseded indexes are reclaimed",
+            "dense": {
+              "rank": 11,
+              "raw_score": 0.7105084719684169,
+              "weighted_rrf_contribution": 0.014084507042253521
+            },
+            "line_end": 223,
+            "line_start": 222,
+            "normalized_retrieval_score": 0.2705333357829178,
+            "path": "website/environment.md",
+            "rank": 10,
+            "relevant": false,
+            "retrieval_score": 0.026742734890354787,
+            "text": "\nDetails worth knowing:\n"
+          },
+          {
+            "bm25": {
+              "rank": 17,
+              "raw_score": 16.09589389495548,
+              "weighted_rrf_contribution": 0.012987012987012988
+            },
+            "context": "website/configuration.md › Environment variables › Web search",
+            "dense": {
+              "rank": 19,
+              "raw_score": 0.6986699628521267,
+              "weighted_rrf_contribution": 0.012658227848101266
+            },
+            "line_end": 82,
+            "line_start": 81,
+            "normalized_retrieval_score": 0.13807711276065734,
+            "path": "website/configuration.md",
+            "rank": 11,
+            "relevant": false,
+            "retrieval_score": 0.025645240835114255,
+            "text": "\n`Ctrl+K → Settings → Web Search` edits these and saves them to `settings.json` under `\"web_search\"`. A variable wins over a saved value for that session only: it locks the matching row in the pane (naming the variable) and is never written to `settings.json`, so unsetting it restores what you saved.\n"
+          },
+          {
+            "bm25": {
+              "rank": 36,
+              "raw_score": 13.440564406903952,
+              "weighted_rrf_contribution": 0.010416666666666666
+            },
+            "context": "website/environment.md › Security & storage › Retrieval indexes are per-project",
+            "dense": {
+              "rank": 7,
+              "raw_score": 0.7185986467970028,
+              "weighted_rrf_contribution": 0.014925373134328358
+            },
+            "line_end": 199,
+            "line_start": 196,
+            "normalized_retrieval_score": 0.10148387236531412,
+            "path": "website/environment.md",
+            "rank": 12,
+            "relevant": false,
+            "retrieval_score": 0.025342039800995024,
+            "text": "\nWith the override set, each project gets its own readable subdirectory\n(`myrepo-04b42962/`) so two checkouts pointed at one location do not fight\nover the same file.\n"
+          },
+          {
+            "bm25": {
+              "rank": 21,
+              "raw_score": 14.924357761412914,
+              "weighted_rrf_contribution": 0.012345679012345678
+            },
+            "context": "website/environment.md › Security & storage › Retrieval indexes are per-project",
+            "dense": {
+              "rank": 18,
+              "raw_score": 0.7039734895019095,
+              "weighted_rrf_contribution": 0.01282051282051282
+            },
+            "line_end": 195,
+            "line_start": 192,
+            "normalized_retrieval_score": 0.08026083468753993,
+            "path": "website/environment.md",
+            "rank": 13,
+            "relevant": false,
+            "retrieval_score": 0.0251661918328585,
+            "text": "\n```sh\nexport AGENTTY_RAG_DIR=/mnt/data/agentty/rag\n```\n"
+          },
+          {
+            "bm25": {
+              "rank": 9,
+              "raw_score": 18.591932244818224,
+              "weighted_rrf_contribution": 0.014492753623188406
+            },
+            "context": "website/configuration.md › Environment variables › Web search › Choosing the services",
+            "dense": {
+              "rank": 34,
+              "raw_score": 0.6866670128651655,
+              "weighted_rrf_contribution": 0.010638297872340425
+            },
+            "line_end": 94,
+            "line_start": 94,
+            "normalized_retrieval_score": 0.07601975808563001,
+            "path": "website/configuration.md",
+            "rank": 14,
+            "relevant": false,
+            "retrieval_score": 0.02513105149552883,
+            "text": "#### Choosing the services\n"
+          },
+          {
+            "bm25": {
+              "rank": 30,
+              "raw_score": 13.992828995271784,
+              "weighted_rrf_contribution": 0.011111111111111112
+            },
+            "context": "website/environment.md › Retrieval (RAG)",
+            "dense": {
+              "rank": 13,
+              "raw_score": 0.7081372426237744,
+              "weighted_rrf_contribution": 0.0136986301369863
+            },
+            "line_end": 101,
+            "line_start": 98,
+            "normalized_retrieval_score": 0.037240922255138004,
+            "path": "website/environment.md",
+            "rank": 15,
+            "relevant": false,
+            "retrieval_score": 0.024809741248097414,
+            "text": "\nFull detail in **[Retrieval](/docs/retrieval)**. Nothing here is needed: with\nOllama running and `qwen3-embedding:0.6b` or `nomic-embed-text` pulled, search\nby meaning turns on by itself. `agentty diagnostics` shows what is in use.\n"
+          },
+          {
+            "bm25": {
+              "rank": 11,
+              "raw_score": 17.034864322678217,
+              "weighted_rrf_contribution": 0.014084507042253521
+            },
+            "context": "website/environment.md",
+            "dense": {
+              "rank": 36,
+              "raw_score": 0.68649911285949,
+              "weighted_rrf_contribution": 0.010416666666666666
+            },
+            "line_end": 15,
+            "line_start": 12,
+            "normalized_retrieval_score": 0.0,
+            "path": "website/environment.md",
+            "rank": 16,
+            "relevant": false,
+            "retrieval_score": 0.024501173708920188,
+            "text": "\nPersistent preferences belong in\n[settings](/docs/configuration) (the config overlay, [[Ctrl+S]]) —\nenvironment variables are for **per-invocation** overrides and diagnostics.\n"
+          }
+        ],
+        "retrieval_mode": "hybrid"
+      },
+      "q": "list of environment variables for retrieval",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 10,
+        "local_rerank": 0,
+        "retrieval": 0
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "recovered",
+        "retrieval_vs_dense": "degraded"
+      },
+      "q": "stop the agent from reading files in a sibling project",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 5,
+        "local_rerank": 8,
+        "retrieval": 8
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "what checks run before a skill is installed",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 2,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "how smart mode decides which model handles a turn",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 9,
+        "local_rerank": 7,
+        "retrieval": 7
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "repeat the same prompt until I stop it",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 1,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "improved",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "why landlock can't stop shell commands from writing files",
+      "ranks": {
+        "bm25_only": 5,
+        "dense_only": 4,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "how threads are stored on disk so loading a long one is fast",
+      "ranks": {
+        "bm25_only": 3,
+        "dense_only": 3,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "lost"
+      },
+      "q": "the typewriter animation for streamed text skipped characters",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 9,
+        "local_rerank": 0,
+        "retrieval": 0
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "how the terminal scrollback stays correct while the ui redraws",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 0,
+        "local_rerank": 0,
+        "retrieval": 0
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "recovered",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "how agentty knows a model's context window size",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 9,
+        "local_rerank": 7,
+        "retrieval": 7
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "streamed tool call arguments landing on the wrong call",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": 4,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "cycling themes skipped every other one",
+      "ranks": {
+        "bm25_only": 6,
+        "dense_only": 14,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "recovered",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "recovered",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "translating the interface into other languages",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 5,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "long running background commands like dev servers",
+      "ranks": {
+        "bm25_only": 0,
+        "dense_only": 0,
+        "local_rerank": 0,
+        "retrieval": 0
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "unchanged",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "the model writes files with shell commands instead of the edit tool",
+      "ranks": {
+        "bm25_only": 6,
+        "dense_only": 6,
+        "local_rerank": 3,
+        "retrieval": 3
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "lost",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "degraded",
+        "retrieval_vs_dense": "recovered"
+      },
+      "q": "paste an image from my laptop into agentty over ssh",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": 0,
+        "local_rerank": 5,
+        "retrieval": 5
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "improved",
+        "rerank_vs_retrieval": "improved",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "unchanged"
+      },
+      "q": "use a local model through ollama",
+      "ranks": {
+        "bm25_only": 4,
+        "dense_only": 2,
+        "local_rerank": 1,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "degraded",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "connect agentty to zed as an agent",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": 3,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": "improved",
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "improved",
+        "retrieval_vs_dense": "improved"
+      },
+      "q": "add an mcp server",
+      "ranks": {
+        "bm25_only": 3,
+        "dense_only": 2,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    }
+  ],
+  "dataset": {
+    "bm25_index": {
+      "avg_doc_len": 48.01613938560293,
+      "postings": 393693,
+      "vocabulary": 11177
+    },
+    "cases": 30,
+    "chunker_identity": "chunker-v1",
+    "chunks": 10905,
+    "docs_root": "/tmp/my-agent-m3-length-e800hjnf/live/docs",
+    "judgments_path": "/root/agent_learning/my_agent/eval/agentty_docs_4205c612/judgments/main.passages.json",
+    "tokenizer_identity": "technical-tokenizer-v3-unicode-lite-cjk-boundaries"
+  },
+  "run": {
+    "bm25_length_source": "technical-tokenizer-v3-unicode-lite-cjk-boundaries",
+    "build_ms": 1824.783934,
+    "candidate_k": 16,
+    "dense_queries": 30,
+    "dense_ready": true,
+    "embed_model": "nomic-embed-text:latest",
+    "fusion": {
+      "bm25_weight": 1.0,
+      "dense_weight": 1.0,
+      "method": "rrf",
+      "rrf_k": 60.0
+    },
+    "generated_at_unix_ms": 1795868090370,
+    "hybrid_queries": 30,
+    "label": "tokenizer-m3a-heading-length-once-nomic-main"
+  },
+  "schema_version": 1,
+  "stages": {
+    "bm25_only": {
+      "candidate_recall": {
+        "hits": 19,
+        "k": 16,
+        "score": 0.6333333333333333
+      },
+      "cases": 30,
+      "hit_at_1": {
+        "hits": 10,
+        "score": 0.3333333333333333
+      },
+      "hit_at_4": {
+        "hits": 16,
+        "score": 0.5333333333333333
+      },
+      "mean_ms_per_query": 1.6660549,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 12.783333333333333,
+        "score": 0.4261111111111111
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 14.291803246666896,
+        "score": 0.47639344155556324
+      },
+      "recall_at_10": {
+        "hits": 19,
+        "score": 0.6333333333333333
+      }
+    },
+    "dense_only": {
+      "available": true,
+      "candidate_recall": {
+        "hits": 24,
+        "k": 16,
+        "score": 0.8
+      },
+      "cases": 30,
+      "hit_at_1": {
+        "hits": 5,
+        "score": 0.16666666666666666
+      },
+      "hit_at_4": {
+        "hits": 14,
+        "score": 0.4666666666666667
+      },
+      "mean_ms_per_query": 96.57121143333333,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 9.541666666666664,
+        "score": 0.3180555555555555
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 12.453281180178678,
+        "score": 0.4151093726726226
+      },
+      "recall_at_10": {
+        "hits": 22,
+        "score": 0.7333333333333333
+      }
+    },
+    "local_rerank": {
+      "candidate_recall": {
+        "hits": 24,
+        "k": 16,
+        "score": 0.8
+      },
+      "cases": 30,
+      "hit_at_1": {
+        "hits": 14,
+        "score": 0.4666666666666667
+      },
+      "hit_at_4": {
+        "hits": 17,
+        "score": 0.5666666666666667
+      },
+      "mean_ms_per_query": 116.397595,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 16.198015873015873,
+        "score": 0.5399338624338624
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 17.76520718682717,
+        "score": 0.592173572894239
+      },
+      "recall_at_10": {
+        "hits": 23,
+        "score": 0.7666666666666667
+      }
+    },
+    "retrieval": {
+      "candidate_recall": {
+        "hits": 24,
+        "k": 16,
+        "score": 0.8
+      },
+      "cases": 30,
+      "hit_at_1": {
+        "hits": 11,
+        "score": 0.36666666666666664
+      },
+      "hit_at_4": {
+        "hits": 17,
+        "score": 0.5666666666666667
+      },
+      "mean_ms_per_query": 115.66243466666667,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 14.721825396825396,
+        "score": 0.49072751322751323
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 16.68087030131623,
+        "score": 0.5560290100438743
+      },
+      "recall_at_10": {
+        "hits": 23,
+        "score": 0.7666666666666667
+      }
+    }
+  },
+  "transitions": {
+    "dense_vs_bm25": {
+      "degraded": 7,
+      "improved": 3,
+      "lost": 2,
+      "recovered": 7,
+      "unchanged": 11
+    },
+    "rerank_vs_retrieval": {
+      "degraded": 1,
+      "improved": 4,
+      "unchanged": 25
+    },
+    "retrieval_vs_bm25": {
+      "degraded": 7,
+      "improved": 7,
+      "recovered": 5,
+      "unchanged": 11
+    },
+    "retrieval_vs_dense": {
+      "degraded": 2,
+      "improved": 12,
+      "lost": 2,
+      "recovered": 2,
+      "unchanged": 12
+    }
+  }
+}

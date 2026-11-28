@@ -1,0 +1,272 @@
+{
+  "cases": [
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "icon name alert circle",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "cache id builder",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "improved",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "cancel token ptr",
+      "ranks": {
+        "bm25_only": 7,
+        "dense_only": null,
+        "local_rerank": 3,
+        "retrieval": 7
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "model capabilities effort set",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "agent status running",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "some widget config",
+      "ranks": {
+        "bm25_only": 2,
+        "dense_only": null,
+        "local_rerank": 2,
+        "retrieval": 2
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "AGENTTY_RAG_BM25_WEIGHT",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "ModelCapabilities::extended_context_1m",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    },
+    {
+      "changes": {
+        "dense_vs_bm25": null,
+        "rerank_vs_retrieval": "unchanged",
+        "retrieval_vs_bm25": "unchanged",
+        "retrieval_vs_dense": null
+      },
+      "q": "run-ai-coding-agent-locally-with-ollama",
+      "ranks": {
+        "bm25_only": 1,
+        "dense_only": null,
+        "local_rerank": 1,
+        "retrieval": 1
+      }
+    }
+  ],
+  "dataset": {
+    "bm25_index": {
+      "avg_doc_len": 77.32287941311326,
+      "postings": 393693,
+      "vocabulary": 11177
+    },
+    "cases": 9,
+    "chunker_identity": "chunker-v1",
+    "chunks": 10905,
+    "docs_root": "/tmp/my-agent-m3a-eval-49nw5sgz/fixed/docs",
+    "judgments_path": "/root/agent_learning/my_agent/eval/agentty_docs_4205c612/judgments/identifiers.passages.json",
+    "tokenizer_identity": "technical-tokenizer-v3-unicode-lite-cjk-boundaries"
+  },
+  "run": {
+    "build_ms": 1902.65125,
+    "candidate_k": 16,
+    "dense_queries": 0,
+    "dense_ready": false,
+    "embed_model": "",
+    "fusion": {
+      "bm25_weight": 1.0,
+      "dense_weight": 1.0,
+      "method": "rrf",
+      "rrf_k": 60.0
+    },
+    "generated_at_unix_ms": 1795864899461,
+    "hybrid_queries": 0,
+    "label": "tokenizer-m3a-identifiers"
+  },
+  "schema_version": 1,
+  "stages": {
+    "bm25_only": {
+      "candidate_recall": {
+        "hits": 9,
+        "k": 16,
+        "score": 1.0
+      },
+      "cases": 9,
+      "hit_at_1": {
+        "hits": 7,
+        "score": 0.7777777777777778
+      },
+      "hit_at_4": {
+        "hits": 8,
+        "score": 0.8888888888888888
+      },
+      "mean_ms_per_query": 0.5296811111111112,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 7.642857142857142,
+        "score": 0.8492063492063492
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 7.964263086904792,
+        "score": 0.8849181207671991
+      },
+      "recall_at_10": {
+        "hits": 9,
+        "score": 1.0
+      }
+    },
+    "dense_only": {
+      "available": false
+    },
+    "local_rerank": {
+      "candidate_recall": {
+        "hits": 9,
+        "k": 16,
+        "score": 1.0
+      },
+      "cases": 9,
+      "hit_at_1": {
+        "hits": 7,
+        "score": 0.7777777777777778
+      },
+      "hit_at_4": {
+        "hits": 9,
+        "score": 1.0
+      },
+      "mean_ms_per_query": 1.6219423333333334,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 7.833333333333334,
+        "score": 0.8703703703703705
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 8.130929753571458,
+        "score": 0.9034366392857175
+      },
+      "recall_at_10": {
+        "hits": 9,
+        "score": 1.0
+      }
+    },
+    "retrieval": {
+      "candidate_recall": {
+        "hits": 9,
+        "k": 16,
+        "score": 1.0
+      },
+      "cases": 9,
+      "hit_at_1": {
+        "hits": 7,
+        "score": 0.7777777777777778
+      },
+      "hit_at_4": {
+        "hits": 8,
+        "score": 0.8888888888888888
+      },
+      "mean_ms_per_query": 0.6251894444444446,
+      "mrr_at_10": {
+        "reciprocal_rank_sum": 7.642857142857142,
+        "score": 0.8492063492063492
+      },
+      "ndcg_at_10": {
+        "discounted_gain_sum": 7.964263086904792,
+        "score": 0.8849181207671991
+      },
+      "recall_at_10": {
+        "hits": 9,
+        "score": 1.0
+      }
+    }
+  },
+  "transitions": {
+    "dense_vs_bm25": {},
+    "rerank_vs_retrieval": {
+      "improved": 1,
+      "unchanged": 8
+    },
+    "retrieval_vs_bm25": {
+      "unchanged": 9
+    },
+    "retrieval_vs_dense": {}
+  }
+}
